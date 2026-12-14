@@ -1,0 +1,46 @@
+{
+  "schema": "atto.actors.snapshot.v1",
+  "instance": "local",
+  "sequence": 1,
+  "actors": [
+    {
+      "tenant": "demo",
+      "identity": {
+        "id": "root",
+        "generation": 1
+      },
+      "supervisor": null,
+      "state": "running",
+      "heap_bytes": 16,
+      "mailbox_depth": 0,
+      "code_version": "v1"
+    },
+    {
+      "tenant": "demo",
+      "identity": {
+        "id": "worker",
+        "generation": 1
+      },
+      "supervisor": {
+        "id": "root",
+        "generation": 1
+      },
+      "state": "suspended",
+      "heap_bytes": 128,
+      "mailbox_depth": 2,
+      "code_version": "v1"
+    },
+    {
+      "tenant": "other",
+      "identity": {
+        "id": "worker",
+        "generation": 1
+      },
+      "supervisor": null,
+      "state": "running",
+      "heap_bytes": 500,
+      "mailbox_depth": 5,
+      "code_version": "v1"
+    }
+  ]
+}

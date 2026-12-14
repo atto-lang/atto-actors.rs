@@ -1,0 +1,20 @@
+[parse]
+allow_unknown = false
+positionals_env = "ATTO_ACTORS_POSITIONALS"
+unknown_options_env = "ATTO_ACTORS_UNKNOWN"
+errors_env = "ATTO_ACTORS_ERRORS"
+
+[env]
+load = false
+
+[flags.snapshot]
+env = "ATTO_ACTORS_SNAPSHOT"
+aliases = ["snapshot"]
+type = "string"
+help = "snapshot input"
+
+[flags.tenant]
+env = "ATTO_ACTORS_TENANT"
+aliases = ["tenant"]
+type = "string"
+help = "tenant input"
