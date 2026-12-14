@@ -1,0 +1,6 @@
+# Draft only.
+schema_version = "1"
+status = "unimplemented"
+
+[mcp]
+name = "atto-actors"
