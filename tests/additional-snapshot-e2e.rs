@@ -2,7 +2,14 @@
 //! do not depend on the checked-in example fixture.
 use atto_actors_core::{Snapshot, State};
 
-fn actor(tenant: &str, id: &str, generation: u64, state: &str, heap: u64, mailbox: u64) -> serde_json::Value {
+fn actor(
+    tenant: &str,
+    id: &str,
+    generation: u64,
+    state: &str,
+    heap: u64,
+    mailbox: u64,
+) -> serde_json::Value {
     serde_json::json!({
         "tenant": tenant, "identity": {"id": id, "generation": generation},
         "supervisor": null, "state": state, "mailbox_depth": mailbox,
@@ -29,7 +36,10 @@ fn report_aggregates_only_the_requested_tenant_and_sorts_by_identity() {
     assert_eq!((r.actor_count, r.heap_bytes, r.mailbox_depth), (2, 30, 3));
     assert_eq!(r.schema, "atto.actors.report.v1");
     assert_eq!(r.actors[0].identity.id, "a");
-    assert_eq!(s.report("demo", Some("b")).unwrap().actors[0].state, State::Running);
+    assert_eq!(
+        s.report("demo", Some("b")).unwrap().actors[0].state,
+        State::Running
+    );
     assert!(s.report("demo", Some("missing")).is_err());
     assert!(s.report("", None).is_err());
 }
